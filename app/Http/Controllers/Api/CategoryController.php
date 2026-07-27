@@ -11,18 +11,25 @@ use App\Http\Resources\CategoryResource;
 use App\Models\Category;
 use App\Traits\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
     use ApiResponse;
 
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
+        $perPage = min($request->integer('per_page', 15), 100);
+
         $categories = Category::query()
             ->latest()
-            ->paginate(15);
+            ->paginate($perPage);
 
-        return $this->success(CategoryResource::collection($categories), 'Daftar kategori berhasil diambil.');
+        return $this->successPaginated(
+            $categories,
+            CategoryResource::collection($categories),
+            'Daftar kategori berhasil diambil.'
+        );
     }
 
     public function store(StoreCategoryRequest $request): JsonResponse
