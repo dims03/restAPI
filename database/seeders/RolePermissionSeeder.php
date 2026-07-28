@@ -20,6 +20,8 @@ class RolePermissionSeeder extends Seeder
             'create-transactions',
             'view-transactions',
             'view-reports',
+            'manage-roles',
+            'manage-users',
         ];
 
         foreach ($permissions as $permission) {

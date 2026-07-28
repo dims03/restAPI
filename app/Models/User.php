@@ -15,6 +15,8 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasRoles, HasApiTokens, HasFactory, Notifiable;
 
+    protected $guard_name = 'sanctum'; // Set the guard name to 'sanctum' for Spatie permissions
+
     /**
      * The attributes that are mass assignable.
      *
