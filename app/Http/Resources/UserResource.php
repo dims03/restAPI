@@ -14,7 +14,8 @@ class UserResource extends JsonResource
             'name' => $this->name,
             'email' => $this->email,
             'roles' => $this->whenLoaded('roles', fn () => $this->roles->pluck('name')),
-            'permissions' => $this->whenLoaded('permissions', fn () => $this->permissions->pluck('name')),
+            // 'permissions' => $this->whenLoaded('permissions', fn () => $this->permissions->pluck('name')),
+            'permissions' => $this->getAllPermissions()->pluck('name'),
             'created_at' => $this->created_at,
         ];
     }

@@ -11,6 +11,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
+use App\Http\Resources\UserResource;
 
 class AuthController extends Controller
 {
@@ -66,5 +67,11 @@ class AuthController extends Controller
             'user' => $user,
             'token' => $token,
         ], 'Registrasi berhasil.', 201);
+    }
+
+    public function me(Request $request): JsonResponse
+    {
+        $user = $request->user()->load('roles');
+        return $this->success(new UserResource($user), 'Data user berhasil diambil.');
     }
 }
