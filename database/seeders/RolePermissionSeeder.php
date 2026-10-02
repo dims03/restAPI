@@ -14,6 +14,9 @@ class RolePermissionSeeder extends Seeder
      */
     public function run(): void
     {
+        // Reset cached roles and permissions
+        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
+
         $permissions = [
             'manage-categories',
             'manage-products',
@@ -25,11 +28,11 @@ class RolePermissionSeeder extends Seeder
         ];
 
         foreach ($permissions as $permission) {
-            Permission::firstOrCreate(['name' => $permission]);
+            Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'sanctum']);
         }
 
-        $admin = Role::firstOrCreate(['name' => 'admin']);
-        $kasir = Role::firstOrCreate(['name' => 'kasir']);
+        $admin = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'sanctum']);
+        $kasir = Role::firstOrCreate(['name' => 'kasir', 'guard_name' => 'sanctum']);
 
         $admin->syncPermissions($permissions);
         $kasir->syncPermissions(['create-transactions', 'view-transactions']);

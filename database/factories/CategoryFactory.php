@@ -13,8 +13,11 @@ class CategoryFactory extends Factory
 
     public function definition(): array
     {
+        $name = fake()->unique()->words(2, true);
+        
         return [
-            'name' => fake()->unique()->words(2, true),
+            'name' => $name,
+            'slug' => \Illuminate\Support\Str::slug($name),
             'description' => fake()->sentence(),
             'is_active' => fake()->boolean(80),
         ];
